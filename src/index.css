@@ -1,0 +1,140 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Grayscale Dark Theme (Basado en Zinc/Slate muy oscuro) */
+    --background: 0 0% 3.9%; /* Hex #0a0a0a */
+    --foreground: 0 0% 98%;   /* Hex #fafafa */
+
+    --card: 0 0% 3.9%;
+    --card-foreground: 0 0% 98%;
+
+    --popover: 0 0% 3.9%;
+    --popover-foreground: 0 0% 98%;
+
+    /* Primary Color #dca100 -> HSL 44 100% 43% */
+    --primary: 44 100% 43%;
+    --primary-foreground: 0 0% 9%; /* Black text on gold is readable */
+
+    --secondary: 0 0% 14.9%; /* Dark grey for secondary actions */
+    --secondary-foreground: 0 0% 98%;
+
+    --muted: 0 0% 14.9%;
+    --muted-foreground: 0 0% 63.9%;
+
+    --accent: 0 0% 14.9%;
+    --accent-foreground: 0 0% 98%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 0 0% 14.9%;
+    --input: 0 0% 14.9%;
+    --ring: 44 100% 43%; /* Match primary */
+
+    --radius: 0.5rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* SweetAlert2 Theme Overrides */
+body.swal2-shown > [aria-hidden="true"] {
+  transition: 0.1s filter;
+  filter: blur(10px);
+}
+
+div.swal2-container.swal2-backdrop-show,
+div.swal2-container.swal2-noanimation {
+  background: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(4px);
+}
+
+div.swal2-popup {
+  @apply bg-zinc-950 rounded-lg shadow-2xl;
+  background-color: hsl(var(--background)) !important;
+  color: hsl(var(--foreground)) !important;
+  border: 1px solid hsl(var(--border)) !important;
+}
+
+div.swal2-title {
+  @apply text-xl font-bold tracking-tight;
+  color: hsl(var(--foreground));
+}
+
+div.swal2-html-container {
+  @apply text-sm text-zinc-400 mt-2;
+  color: hsl(var(--muted-foreground));
+}
+
+div.swal2-actions {
+  @apply gap-3 w-full px-2;
+}
+
+button.swal2-confirm,
+button.swal2-deny,
+button.swal2-cancel {
+  @apply items-center justify-center rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 h-10 px-4 py-2 w-full sm:w-auto shadow-none !important;
+  display: inline-flex; /* Overridable by style="display:none" */
+}
+
+button.swal2-confirm {
+  @apply bg-primary text-primary-foreground hover:bg-primary/90 !important;
+  background-color: hsl(var(--primary)) !important;
+  color: hsl(var(--primary-foreground)) !important;
+}
+
+button.swal2-cancel {
+  @apply bg-zinc-800 text-white hover:bg-zinc-700 !important;
+}
+
+button.swal2-deny {
+  @apply bg-red-900 text-red-100 hover:bg-red-800 !important;
+}
+
+/* Icons Overrides to match theme */
+div.swal2-icon {
+  border-color: hsl(var(--muted-foreground)) !important;
+}
+
+div.swal2-icon.swal2-success {
+  border-color: #10b981 !important; /* Emerald-500 */
+  color: #10b981 !important;
+}
+div.swal2-icon.swal2-success [class^="swal2-success-line"] {
+  background-color: #10b981 !important;
+}
+div.swal2-icon.swal2-success .swal2-success-ring {
+  border-color: rgba(16, 185, 129, 0.3) !important;
+}
+
+div.swal2-icon.swal2-error {
+  border-color: #ef4444 !important; /* Red-500 */
+  color: #ef4444 !important;
+}
+div.swal2-icon.swal2-error [class^="swal2-x-mark-line"] {
+  background-color: #ef4444 !important;
+}
+
+div.swal2-icon.swal2-warning {
+  border-color: hsl(var(--primary)) !important;
+  color: hsl(var(--primary)) !important;
+}
+
+div.swal2-icon.swal2-info {
+  border-color: #3b82f6 !important; /* Blue-500 */
+  color: #3b82f6 !important;
+}
+
+div.swal2-loader {
+  border-color: hsl(var(--primary)) transparent hsl(var(--primary)) transparent !important;
+}
