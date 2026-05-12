@@ -4,6 +4,24 @@ import { getClerkToken } from "../utils/clerkToken";
 
 const API = import.meta.env.VITE_APP_API_URL || "http://localhost:3040/api";
 
+const resolveFrontendContext = () => {
+  const host = window.location.hostname;
+  const parts = host.split('.');
+
+  let tenant = import.meta.env.VITE_TENANT_ID;
+  let appId = import.meta.env.VITE_APP_ID;
+
+  const isLocal = host === 'localhost' || host === '127.0.0.1' || host.endsWith('.localhost');
+  const isNetlifyDirect = host.endsWith('.netlify.app');
+
+  if (!isLocal && !isNetlifyDirect && parts.length > 2) {
+    tenant = parts[0];
+    appId = parts[1];
+  }
+
+  return { tenant, appId };
+};
+
 const baseQuery = fetchBaseQuery({
   baseUrl: API,
   prepareHeaders: async (headers) => {
@@ -13,8 +31,13 @@ const baseQuery = fetchBaseQuery({
       headers.set("Authorization", `Bearer ${token}`);
     }
 
-    headers.set("X-App-Id", import.meta.env.VITE_APP_ID);
-    headers.set("x-tenant", import.meta.env.VITE_TENANT_ID);
+    const { tenant, appId } = resolveFrontendContext();
+    if (appId) {
+      headers.set("X-App-Id", appId);
+    }
+    if (tenant) {
+      headers.set("x-tenant", tenant);
+    }
 
     return headers;
   },
